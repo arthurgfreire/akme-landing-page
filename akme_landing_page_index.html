@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Akme — Educação, estratégia e resultados para quem quer evoluir em engenharia de software." />
+  <meta name="theme-color" content="#111111" />
+
+  <title>Akme | O ápice do conhecimento em engenharia de software</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       AKME LANDING PAGE
+       Estrutura em arquivo único: HTML + CSS + JavaScript
+       ========================================================= */
+
+    :root {
+      --color-purple: #6D3CFF;
+      --color-blue: #1D4ED8;
+      --color-dark-blue: #0D1B2A;
+      --color-black: #111111;
+      --color-gray: #6B7280;
+      --color-white: #FFFFFF;
+
+      --color-bg: #070A12;
+      --color-bg-soft: #0B1020;
+      --color-card: rgba(255, 255, 255, 0.045);
+      --color-card-hover: rgba(255, 255, 255, 0.075);
+      --color-border: rgba(255, 255, 255, 0.12);
+      --color-text: #F7F7FA;
+      --color-text-muted: #B7BBC8;
+
+      --gradient-primary: linear-gradient(135deg, var(--color-purple), var(--color-blue));
+      --gradient-soft: radial-gradient(circle at top left, rgba(109, 60, 255, 0.28), transparent 34%),
+                       radial-gradient(circle at top right, rgba(29, 78, 216, 0.25), transparent 30%);
+
+      --shadow-purple: 0 24px 80px rgba(109, 60, 255, 0.22);
+      --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.26);
+
+      --container: 1180px;
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 32px;
+
+      --transition: 220ms ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--color-text);
+      background:
+        linear-gradient(180deg, rgba(7, 10, 18, 0.96), rgba(7, 10, 18, 1)),
+        var(--gradient-soft),
+        var(--color-bg);
+      overflow-x: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: #C9BEFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--gradient-primary);
+      border-radius: 999px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    h1 {
+      max-width: 880px;
+      font-size: clamp(2.8rem, 7vw, 6.4rem);
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.28rem;
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--color-text-muted);
+      line-height: 1.75;
+    }
+
+    .text-gradient {
+      background: var(--gradient-primary);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: var(--color-white);
+      box-shadow: 0 16px 34px rgba(109, 60, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 54px rgba(109, 60, 255, 0.36);
+    }
+
+    .btn-secondary {
+      color: var(--color-white);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(109, 60, 255, 0.6);
+      background: rgba(109, 60, 255, 0.12);
+    }
+
+    .icon {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      transition: background var(--transition), border-color var(--transition), backdrop-filter var(--transition), padding var(--transition);
+    }
+
+    .site-header.scrolled {
+      background: rgba(7, 10, 18, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+    }
+
+    .brand-symbol {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(109, 60, 255, 0.42);
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(109, 60, 255, 0.16), rgba(29, 78, 216, 0.04));
+      box-shadow: 0 14px 40px rgba(109, 60, 255, 0.22);
+    }
+
+    .brand-symbol svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .brand-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .nav-menu a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--color-text-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--color-white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      color: var(--color-white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 150px 0 82px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+      pointer-events: none;
+    }
+
+    .hero-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      align-items: center;
+      gap: 56px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin-top: 24px;
+      font-size: clamp(1rem, 1.4vw, 1.22rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 42px;
+    }
+
+    .stat {
+      min-width: 152px;
+      padding: 18px 20px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(12px);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--color-white);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.45rem;
+    }
+
+    .stat span {
+      color: var(--color-text-muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+    }
+
+    .glow-orb {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(109, 60, 255, 0.36), rgba(29, 78, 216, 0.13) 42%, transparent 70%);
+      filter: blur(12px);
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+
+    .akme-panel {
+      position: relative;
+      width: min(100%, 470px);
+      padding: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035)),
+        rgba(13, 27, 42, 0.72);
+      box-shadow: var(--shadow-purple), var(--shadow-card);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+      transform: perspective(900px) rotateX(6deg) rotateY(-8deg);
+      animation: cardFloat 7s ease-in-out infinite;
+    }
+
+    .akme-panel::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(120deg, transparent, rgba(109, 60, 255, 0.38), rgba(29, 78, 216, 0.25), transparent);
+      opacity: 0.42;
+      z-index: -1;
+    }
+
+    .visual-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 72px;
+      color: var(--color-text-muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .panel-logo {
+      display: grid;
+      justify-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    .panel-logo-symbol {
+      width: 168px;
+      height: 168px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(109, 60, 255, 0.28);
+      border-radius: 40px;
+      background: radial-gradient(circle at 35% 25%, rgba(109, 60, 255, 0.22), rgba(255, 255, 255, 0.035));
+    }
+
+    .panel-logo-symbol svg {
+      width: 120px;
+      height: 120px;
+    }
+
+    .panel-logo h2 {
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      letter-spacing: 0.22em;
+      font-weight: 600;
+    }
+
+    .panel-logo p {
+      margin: 0;
+      max-width: 310px;
+      color: #D8D9E4;
+      font-size: 0.9rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .floating-tag {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--color-white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .floating-tag.tag-one {
+      top: 58px;
+      left: 0;
+    }
+
+    .floating-tag.tag-two {
+      right: 0;
+      bottom: 78px;
+    }
+
+    .floating-tag .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      box-shadow: 0 0 18px rgba(109, 60, 255, 0.8);
+    }
+
+    /* Cards gerais */
+    .card {
+      position: relative;
+      padding: 28px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-card);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(109, 60, 255, 0.18), transparent 42%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(109, 60, 255, 0.42);
+      background: var(--color-card-hover);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border: 1px solid rgba(109, 60, 255, 0.42);
+      border-radius: 16px;
+      color: var(--color-white);
+      background: linear-gradient(145deg, rgba(109, 60, 255, 0.22), rgba(29, 78, 216, 0.09));
+    }
+
+    /* Sobre */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 42px;
+      align-items: stretch;
+    }
+
+    .about-badge {
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(109, 60, 255, 0.22), transparent 42%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .about-badge-inner {
+      display: grid;
+      justify-items: center;
+      gap: 22px;
+      padding: 34px;
+      text-align: center;
+    }
+
+    .about-badge-symbol {
+      width: 160px;
+      height: 160px;
+      display: grid;
+      place-items: center;
+    }
+
+    .about-badge-symbol svg {
+      width: 150px;
+      height: 150px;
+    }
+
+    .about-badge-inner strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      letter-spacing: 0.24em;
+    }
+
+    .about-content {
+      display: grid;
+      gap: 20px;
+    }
+
+    .about-content .lead {
+      font-size: 1.1rem;
+      color: #D6D8E4;
+    }
+
+    .mission-box {
+      margin-top: 8px;
+      padding: 28px;
+      border-left: 4px solid var(--color-purple);
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(109, 60, 255, 0.16), rgba(255, 255, 255, 0.04));
+    }
+
+    .mission-box strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--color-white);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.28rem;
+    }
+
+    /* Conteúdos */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .topic-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .topic-card p {
+      font-size: 0.94rem;
+    }
+
+    /* Para quem é */
+    .audience-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 42px;
+      align-items: start;
+    }
+
+    .audience-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .audience-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .audience-item:hover {
+      transform: translateX(5px);
+      border-color: rgba(109, 60, 255, 0.44);
+      background: rgba(109, 60, 255, 0.08);
+    }
+
+    .check-icon {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--color-white);
+      background: var(--gradient-primary);
+      box-shadow: 0 10px 24px rgba(109, 60, 255, 0.24);
+    }
+
+    .audience-card {
+      position: sticky;
+      top: 112px;
+      padding: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(109, 60, 255, 0.22), transparent 38%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035));
+      box-shadow: var(--shadow-card);
+    }
+
+    .audience-card h3 {
+      margin-bottom: 14px;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+    }
+
+    /* Pilares */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .pillar-card {
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 34px;
+    }
+
+    .pillar-number {
+      color: rgba(255, 255, 255, 0.18);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 4.8rem;
+      font-weight: 700;
+      letter-spacing: -0.07em;
+      line-height: 1;
+    }
+
+    .pillar-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.65rem;
+    }
+
+    /* Consultorias */
+    .future {
+      padding: 0;
+    }
+
+    .future-box {
+      position: relative;
+      padding: 64px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(109, 60, 255, 0.26), transparent 32%),
+        radial-gradient(circle at 90% 30%, rgba(29, 78, 216, 0.19), transparent 34%),
+        rgba(255, 255, 255, 0.04);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .future-box::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -90px;
+      bottom: -120px;
+      border: 1px solid rgba(109, 60, 255, 0.32);
+      border-radius: 50%;
+    }
+
+    .future-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .future-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .future-item {
+      padding: 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.18);
+      color: #DDE0EA;
+      font-weight: 700;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+    }
+
+    .cta-box {
+      padding: 76px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(109, 60, 255, 0.32), transparent 42%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+      box-shadow: var(--shadow-purple), var(--shadow-card);
+    }
+
+    .cta-box h2 {
+      max-width: 820px;
+      margin-inline: auto;
+    }
+
+    .cta-box p {
+      max-width: 670px;
+      margin: 20px auto 32px;
+      font-size: 1.08rem;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 54px 0 34px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .footer .brand-symbol {
+      width: 38px;
+      height: 38px;
+    }
+
+    .footer .brand-name {
+      font-size: 1.28rem;
+    }
+
+    .footer-tagline {
+      margin-top: 12px;
+      color: var(--color-text-muted);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    .footer-links a {
+      padding: 10px 14px;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      color: var(--color-text-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--color-white);
+      border-color: rgba(109, 60, 255, 0.48);
+      background: rgba(109, 60, 255, 0.1);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--color-gray);
+      font-size: 0.9rem;
+    }
+
+    /* Elementos animados */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(12px, -18px, 0) scale(1.05); }
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(0); }
+      50% { transform: perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(-12px); }
+    }
+
+    /* Responsividade */
+    @media (max-width: 1040px) {
+      .nav-menu,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 76px;
+        left: 16px;
+        right: 16px;
+        display: grid;
+        gap: 8px;
+        padding: 16px;
+        border-radius: 24px;
+        background: rgba(7, 10, 18, 0.94);
+        backdrop-filter: blur(20px);
+        box-shadow: var(--shadow-card);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity var(--transition), visibility var(--transition), transform var(--transition);
+      }
+
+      .nav-menu.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .nav-menu a {
+        padding: 14px 16px;
+        border-radius: 16px;
+      }
+
+      .hero-layout,
+      .about-layout,
+      .audience-layout,
+      .future-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 136px;
+      }
+
+      .hero-visual {
+        min-height: 460px;
+      }
+
+      .topics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .audience-card {
+        position: relative;
+        top: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .nav {
+        height: 76px;
+      }
+
+      .brand-symbol {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand-name {
+        font-size: 1.24rem;
+      }
+
+      .hero {
+        padding: 118px 0 64px;
+      }
+
+      .hero-actions,
+      .hero-stats {
+        display: grid;
+      }
+
+      .btn,
+      .stat {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 410px;
+      }
+
+      .akme-panel {
+        padding: 24px;
+        transform: none;
+      }
+
+      .visual-topline {
+        margin-bottom: 48px;
+      }
+
+      .panel-logo-symbol {
+        width: 138px;
+        height: 138px;
+      }
+
+      .panel-logo-symbol svg {
+        width: 100px;
+        height: 100px;
+      }
+
+      .floating-tag {
+        display: none;
+      }
+
+      .topics-grid,
+      .pillars-grid,
+      .future-list {
+        grid-template-columns: 1fr;
+      }
+
+      .future-box {
+        padding: 34px 22px;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-links {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================================================
+       SVG reutilizável da marca Akme
+       Troque por imagens em /assets quando desejar:
+       assets/logo-akme.png
+       assets/logo-akme-branca.png
+       assets/simbolo-akme.png
+       ========================================================= -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <symbol id="akme-symbol" viewBox="0 0 120 120">
+      <path d="M18 91 L60 24 L102 91" stroke="url(#akmeGradient)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M33 91 L60 48 L87 91" stroke="url(#akmeGradient)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" />
+      <path d="M47 91 L60 70 L73 91" stroke="url(#akmeGradient)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+      <defs>
+        <linearGradient id="akmeGradient" x1="18" y1="24" x2="102" y2="91" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#6D3CFF" />
+          <stop offset="1" stop-color="#1D4ED8" />
+        </linearGradient>
+      </defs>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#inicio" class="brand" aria-label="Ir para o início da página Akme">
+          <span class="brand-symbol" aria-hidden="true">
+            <svg><use href="#akme-symbol"></use></svg>
+          </span>
+          <span class="brand-name">AKME</span>
+        </a>
+
+        <div class="nav-menu" id="navMenu">
+          <a href="#inicio" class="active">Início</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#conteudos">Conteúdos</a>
+          <a href="#para-quem">Para quem é</a>
+          <a href="#consultorias">Consultorias</a>
+          <a href="#youtube">YouTube</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#youtube" class="btn btn-primary">Acessar canal</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="navMenu" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero section" id="inicio">
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">O ápice do conhecimento</span>
+          <h1>Eleve sua carreira ao ápice da <span class="text-gradient">engenharia de software</span></h1>
+          <p>
+            A Akme é um canal de tecnologia criado para ensinar desenvolvimento de software,
+            arquitetura de sistemas e boas práticas de engenharia de forma prática, profunda e aplicável.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#sobre" class="btn btn-primary">
+              Conhecer o canal
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+            </a>
+            <a href="#conteudos" class="btn btn-secondary">Ver conteúdos</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Destaques da Akme">
+            <div class="stat">
+              <strong>3</strong>
+              <span>profissionais compartilhando experiência real</span>
+            </div>
+            <div class="stat">
+              <strong>8+</strong>
+              <span>temas essenciais para evolução técnica</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>foco em prática, arquitetura e carreira</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="glow-orb"></div>
+          <span class="floating-tag tag-one"><span class="dot"></span> Arquitetura</span>
+          <span class="floating-tag tag-two"><span class="dot"></span> Software real</span>
+
+          <div class="akme-panel">
+            <div class="visual-topline">
+              <span>Educação</span>
+              <span>Estratégia</span>
+              <span>Resultados</span>
+            </div>
+            <div class="panel-logo">
+              <div class="panel-logo-symbol">
+                <svg><use href="#akme-symbol"></use></svg>
+              </div>
+              <h2>AKME</h2>
+              <p>Linhas que representam evolução, crescimento e conhecimento acumulado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="section" id="sobre">
+      <div class="container about-layout">
+        <div class="about-badge reveal" aria-hidden="true">
+          <div class="about-badge-inner">
+            <div class="about-badge-symbol">
+              <svg><use href="#akme-symbol"></use></svg>
+            </div>
+            <strong>AKME</strong>
+            <p>Educação. Estratégia. Resultados.</p>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <div class="section-header">
+            <span class="eyebrow">Sobre a Akme</span>
+            <h2>Conhecimento técnico de alto nível, explicado de forma acessível.</h2>
+          </div>
+
+          <p class="lead">
+            A Akme nasceu para compartilhar conhecimento técnico de alto nível com quem deseja evoluir em tecnologia,
+            sair do básico e entender como sistemas modernos são construídos na prática.
+          </p>
+          <p>
+            O projeto é conduzido por três profissionais de tecnologia com o objetivo de criar conteúdos gratuitos,
+            didáticos e aplicáveis para desenvolvedores, arquitetos e profissionais que querem crescer na carreira.
+          </p>
+
+          <div class="mission-box">
+            <strong>Nossa missão</strong>
+            <p>
+              Transformar conhecimento técnico complexo em aprendizado prático para desenvolvedores que querem evoluir na carreira.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conteúdos -->
+    <section class="section" id="conteudos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Conteúdos do canal</span>
+          <h2>Temas para quem quer construir software melhor.</h2>
+          <p>
+            A Akme conecta fundamentos, prática, arquitetura e visão de carreira para ajudar você a evoluir com consistência.
+          </p>
+        </div>
+
+        <div class="topics-grid">
+          <article class="card topic-card reveal">
+            <div class="card-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M8 18l-4-6 4-6M16 6l4 6-4 6M14 4l-4 16" /></svg></div>
+            <h3>Java & Spring Boot</h3>
+            <p>APIs, boas práticas, padrões e construção de aplicações backend robustas.</p>
+          </article>
+
+          <article class="card topic-card reveal">
+            <div class="card-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M6 21V8l6-4 6 4v13M9 21v-6h6v6" /></svg></div>
+            <h3>Arquitetura de Software</h3>
+            <p>Decisões técnicas, trade-offs, organização de sistemas e visão arquitetural.</p>
+          </article>
+
+          <article class="card topic-card reveal">
+            <div class="card-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h6v6H4zM14 7h6v6h-6zM9 17h6M12 13v4" /></svg></div>
+            <h3>Microserviços</h3>
+            <p>Comunicação, integração, resiliência, escalabilidade e desenho distribuído.</p>
+          </article>
+
+          <article class="card topic-card reveal">
+            <div class="card-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5" /></svg></div>
+            <h3>DDD e Clean Architecture</h3>
+            <p>Domínio, casos de uso, camadas, fronteiras e modelagem orientada ao negócio.</p>
+          </article>
+
+          <article class="card topic-card reveal">
+            <div class="card-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" /></svg></div>
+            <h3>Desenvolvimento com IA</h3>
+            <p>Uso de IA com especificação, intenção antes do código e produtividade segura.</p>
+          </article>
+
+          <article class="card topic-card reveal">
+            <div class="card-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6" /></svg></div>
+            <h3>Carreira em Tecnologia</h3>
+            <p>Autoridade profissional, evolução técnica, posicionamento e decisões de carreira.</p>
+          </article>
+
+          <article class="card topic-card reveal">
+            <div class="card-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z" /></svg></div>
+            <h3>Livros Técnicos</h3>
+            <p>Discussões sobre livros essenciais para engenharia, arquitetura e sistemas.</p>
+          </article>
+
+          <article class="card topic-card reveal">
+            <div class="card-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10h18M5 10V7l7-4 7 4v3M6 10v9M10 10v9M14 10v9M18 10v9M4 19h16" /></svg></div>
+            <h3>Sistemas Bancários e APIs</h3>
+            <p>Pix, integrações, contratos, segurança, APIs e sistemas financeiros reais.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Para quem é -->
+    <section class="section" id="para-quem">
+      <div class="container audience-layout">
+        <div class="audience-card reveal">
+          <span class="eyebrow">Para quem é</span>
+          <h3>Para profissionais que querem subir de nível.</h3>
+          <p>
+            A Akme é para quem busca mais clareza técnica, prática profissional e repertório para tomar melhores decisões no desenvolvimento de software.
+          </p>
+        </div>
+
+        <div class="audience-list">
+          <div class="audience-item reveal"><span class="check-icon">✓</span><p>Desenvolvedores iniciantes que querem evoluir com uma base sólida.</p></div>
+          <div class="audience-item reveal"><span class="check-icon">✓</span><p>Desenvolvedores backend que desejam criar sistemas mais bem estruturados.</p></div>
+          <div class="audience-item reveal"><span class="check-icon">✓</span><p>Profissionais Java que querem melhorar arquitetura, testes e boas práticas.</p></div>
+          <div class="audience-item reveal"><span class="check-icon">✓</span><p>Arquitetos de software que querem discutir decisões, padrões e trade-offs.</p></div>
+          <div class="audience-item reveal"><span class="check-icon">✓</span><p>Pessoas que querem aprender boas práticas de engenharia de software.</p></div>
+          <div class="audience-item reveal"><span class="check-icon">✓</span><p>Profissionais que querem usar IA no desenvolvimento de forma organizada.</p></div>
+          <div class="audience-item reveal"><span class="check-icon">✓</span><p>Quem deseja construir sistemas reais, escaláveis e preparados para crescimento.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proposta de valor -->
+    <section class="section" id="valor">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Proposta de valor</span>
+          <h2>Três pilares para uma evolução técnica consistente.</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="card pillar-card reveal">
+            <span class="pillar-number">01</span>
+            <div>
+              <h3>Educação prática</h3>
+              <p>Conteúdo direto ao ponto, com exemplos aplicáveis e foco no mundo real.</p>
+            </div>
+          </article>
+
+          <article class="card pillar-card reveal">
+            <span class="pillar-number">02</span>
+            <div>
+              <h3>Estratégia técnica</h3>
+              <p>Decisões conscientes sobre arquitetura, código, integração e evolução de sistemas.</p>
+            </div>
+          </article>
+
+          <article class="card pillar-card reveal">
+            <span class="pillar-number">03</span>
+            <div>
+              <h3>Resultados reais</h3>
+              <p>Aprendizado orientado a carreira, projetos, autoridade e crescimento profissional.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultorias e cursos futuros -->
+    <section class="section future" id="consultorias">
+      <div class="container">
+        <div class="future-box reveal">
+          <div class="future-layout">
+            <div>
+              <span class="eyebrow">Visão futura</span>
+              <h2>Cursos, mentorias e consultorias para acelerar a evolução.</h2>
+              <p>
+                Além dos conteúdos gratuitos no YouTube, a Akme poderá oferecer experiências mais avançadas para quem deseja aprofundar conhecimento técnico, desenvolver projetos reais ou evoluir a arquitetura de sistemas.
+              </p>
+            </div>
+
+            <div class="future-list" aria-label="Possíveis ofertas futuras da Akme">
+              <div class="future-item">Cursos avançados</div>
+              <div class="future-item">Mentorias</div>
+              <div class="future-item">Consultorias</div>
+              <div class="future-item">Treinamentos corporativos</div>
+              <div class="future-item">Arquitetura de sistemas</div>
+              <div class="future-item">Acompanhamento técnico</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA YouTube -->
+    <section class="section cta" id="youtube">
+      <div class="container">
+        <div class="cta-box reveal">
+          <span class="eyebrow">YouTube Akme</span>
+          <h2>Comece sua evolução técnica com a Akme</h2>
+          <p>
+            Inscreva-se no canal e acompanhe conteúdos gratuitos sobre engenharia de software, arquitetura e carreira em tecnologia.
+          </p>
+          <a href="https://www.youtube.com/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Inscrever-se no YouTube
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8l6 4-6 4V8z" /><path d="M3 12c0-3.2.3-5.2 1-6.2.6-.8 2.2-1.3 8-1.3s7.4.5 8 1.3c.7 1 1 3 1 6.2s-.3 5.2-1 6.2c-.6.8-2.2 1.3-8 1.3s-7.4-.5-8-1.3c-.7-1-1-3-1-6.2z" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#inicio" class="brand" aria-label="Voltar para o início">
+            <span class="brand-symbol" aria-hidden="true">
+              <svg><use href="#akme-symbol"></use></svg>
+            </span>
+            <span class="brand-name">AKME</span>
+          </a>
+          <p class="footer-tagline">Educação. Estratégia. Resultados.</p>
+        </div>
+
+        <div class="footer-links" aria-label="Links do rodapé">
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:contato@akme.com.br">Contato</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Akme. Todos os direitos reservados.</span>
+        <span>O ápice do conhecimento.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       JavaScript: menu mobile, header com scroll e animações
+       ========================================================= */
+
+    const siteHeader = document.querySelector('#siteHeader');
+    const menuToggle = document.querySelector('#menuToggle');
+    const navMenu = document.querySelector('#navMenu');
+    const navLinks = document.querySelectorAll('.nav-menu a');
+    const revealElements = document.querySelectorAll('.reveal');
+
+    function updateHeaderOnScroll() {
+      siteHeader.classList.toggle('scrolled', window.scrollY > 20);
+    }
+
+    function closeMobileMenu() {
+      navMenu.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        closeMobileMenu();
+      });
+    });
+
+    window.addEventListener('scroll', updateHeaderOnScroll);
+    updateHeaderOnScroll();
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    revealElements.forEach((element, index) => {
+      element.style.transitionDelay = `${Math.min(index * 45, 260)}ms`;
+      revealObserver.observe(element);
+    });
+
+    const sections = document.querySelectorAll('main section[id]');
+
+    const activeLinkObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-40% 0px -55% 0px',
+      threshold: 0
+    });
+
+    sections.forEach((section) => activeLinkObserver.observe(section));
+  </script>
+</body>
+</html>
